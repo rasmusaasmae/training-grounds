@@ -2,7 +2,7 @@
 # directly. The server has no npm dependencies, so the runtime image only
 # needs Bun, the server sources and the built `dist/`.
 
-FROM oven/bun:1.4.3-alpine AS build
+FROM oven/bun:1.5.0-alpine AS build
 
 WORKDIR /app
 
@@ -12,7 +12,7 @@ RUN bun install --frozen-lockfile --ignore-scripts
 COPY . .
 RUN bun --bun run build
 
-FROM oven/bun:1.4.3-alpine AS runner
+FROM oven/bun:1.5.0-alpine AS runner
 
 WORKDIR /app
 
